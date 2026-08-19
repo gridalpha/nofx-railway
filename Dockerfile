@@ -39,8 +39,11 @@ WORKDIR /app
 # The backend listens on loopback only; nginx owns $PORT and proxies /api to it.
 # DB_TYPE is the default this image is built for — set DB_TYPE=sqlite to override,
 # which lands the file on the same volume via the app's own data/data.db default.
+# TINI_SUBREAPER because Railway starts the container through its own init, so
+# tini is not PID 1 and cannot reap orphaned nginx workers without registering.
 ENV API_SERVER_PORT=8081 \
-    DB_TYPE=postgres
+    DB_TYPE=postgres \
+    TINI_SUBREAPER=1
 
 EXPOSE 8080
 
